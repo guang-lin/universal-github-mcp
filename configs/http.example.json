@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "github-http": {
+      "type": "http",
+      "url": "http://127.0.0.1:3333/mcp",
+      "headers": {
+        "Authorization": "Bearer 请替换成GITHUB_MCP_HTTP_TOKEN的值"
+      }
+    }
+  }
+}

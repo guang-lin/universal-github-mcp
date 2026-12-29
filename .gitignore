@@ -1,0 +1,20 @@
+# 依赖（本项目零依赖，仅防误装）
+node_modules/
+
+# 本地配置与密钥
+.env
+.env.*
+*.local.json
+configs/*.local.json
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+tmp/
+.tmp/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

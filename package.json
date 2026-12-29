@@ -1,0 +1,47 @@
+{
+  "name": "universal-github-mcp",
+  "version": "1.0.0",
+  "description": "通用 GitHub MCP 服务器：让任何支持 MCP 的智能体连接 GitHub，支持发布仓库、提交代码、管理 Issue / PR / Release / Actions。",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "github-mcp": "server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "http": "node server.mjs --http 3333",
+    "check": "node server.mjs --check",
+    "test": "node tests/run.mjs",
+    "verify:live": "node scripts/verify-live.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "lib",
+    "configs",
+    "docs",
+    "tests",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "github",
+    "ai-agent",
+    "automation",
+    "claude",
+    "cursor"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guang-lin/universal-github-mcp.git"
+  },
+  "homepage": "https://github.com/guang-lin/universal-github-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/guang-lin/universal-github-mcp/issues"
+  }
+}

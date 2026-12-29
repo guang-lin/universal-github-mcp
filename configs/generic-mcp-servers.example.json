@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "node",
+      "args": [
+        "C:/你的目录/universal-github-mcp/server.mjs"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "ghp_请替换成你自己的GitHub令牌",
+        "GITHUB_DEFAULT_OWNER": "你的GitHub用户名或组织名"
+      }
+    }
+  }
+}
