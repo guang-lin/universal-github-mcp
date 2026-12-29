@@ -362,6 +362,37 @@ foreach ($c in $picked) {
   }
 }
 
+# ---------- 4.5 回读确认 ----------
+$okList = @()
+$failList = @()
+if (-not $DryRun) {
+  foreach ($c in $picked) {
+    $good = $false
+    try {
+      if (Test-Path -LiteralPath $c.Path) {
+        $t = [IO.File]::ReadAllText($c.Path, [Text.Encoding]::UTF8)
+        if ($t.Contains($Token) -and ($t -match '(?i)github')) { $good = $true }
+      }
+    } catch { $good = $false }
+    if ($good) { $okList += $c.Name } else { $failList += $c.Name }
+  }
+}
+
+Title '导入结果'
+if ($DryRun) {
+  Line '  试运行（-DryRun）：没有真正写入任何文件。'
+} else {
+  foreach ($n in $okList)   { Write-Host "  [成功] $n —— 已写入，回读确认到 github 条目" -ForegroundColor Green }
+  foreach ($n in $failList) { Write-Host "  [失败] $n —— 没写进去，或回读找不到 github 条目" -ForegroundColor Red }
+  Line ''
+  if ($failList.Count -eq 0) {
+    Write-Host "  >>> 全部成功：$($okList.Count) 个客户端都已经接上 GitHub。" -ForegroundColor Green
+  } elseif ($okList.Count -eq 0) {
+    Write-Host "  >>> 全部失败：$($failList.Count) 个客户端都没写进去。" -ForegroundColor Red
+  } else {
+    Write-Host "  >>> 部分成功：成功 $($okList.Count) 个，失败 $($failList.Count) 个。" -ForegroundColor Yellow
+  }
+}
 # ---------- 5. 下一步 ----------
 Title '第 5 步：接下来做什么'
 Line '  1) 完全退出并重新打开你的客户端（MCP 配置只在启动时读一次）'
@@ -375,3 +406,5 @@ Line ''
 Line '  提示：令牌以明文写进了客户端配置文件（和常见的 MCP 配置方式一致）。'
 Line '        如果不希望明文保存，可以删掉配置里的 GITHUB_TOKEN，改成系统环境变量。'
 Line ''
+
+if (-not $DryRun -and $failList.Count -gt 0) { exit 1 }
