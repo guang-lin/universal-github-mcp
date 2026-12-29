@@ -27,6 +27,23 @@
 
 ## 快速开始
 
+### 第 0 步：拿到代码
+
+仓库地址：<https://github.com/guang-lin/universal-github-mcp>
+
+```powershell
+# 方式一：用 git 克隆（推荐，以后更新只要 git pull）
+git clone https://github.com/guang-lin/universal-github-mcp.git
+cd universal-github-mcp
+
+# 方式二：不用 git —— 浏览器打开仓库页面 → 绿色 Code 按钮 → Download ZIP → 解压
+```
+
+拿到目录后先确认两件事，再往下走：
+
+- **Node.js 18 或更高**（`node -v` 自查，推荐 20+）。零依赖，不用 `npm install`。
+- **一个 GitHub 令牌**：见下一节[创建 GitHub 令牌](#创建-github-令牌)。不配令牌也能跑，但只能匿名只读（每小时 60 次），不能建仓库、不能写文件。
+
 ### 最快 3 步
 
 ```powershell
